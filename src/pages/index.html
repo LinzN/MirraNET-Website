@@ -2,7 +2,7 @@
 <html lang="{{lang}}" data-base="{{base}}">
 <head>
   <title>{{de}}MirraNET – Smart Home, Medien, Office und Sprachen lernen{{en}}MirraNET – smart home, media, office and language learning{{/}}</title>
-  <meta name="description" content="{{de}}Die Projekte von MirraNET: das Smart Home STEM mit der Assistentin Mirra, der Medienserver FreeX, die Office-Suite Ondura, die Sprachlern-App Parla, das Firmware-Tool Obsidia und eine Reihe von Java-Bibliotheken. Alles Open Source.{{en}}The projects of MirraNET: the smart home STEM with the assistant Mirra, the media server FreeX, the office suite Ondura, the language learning app Parla, the firmware tool Obsidia and a set of Java libraries. All open source.{{/}}">
+  <meta name="description" content="{{de}}Die Projekte von MirraNET: das Smart Home STEM mit der Assistentin Mirra, der Medienserver FreeX, die Office-Suite Ondura mit Ondura Server, die Sprachlern-App Parla, das Firmware-Tool Obsidia und eine Reihe von Java-Bibliotheken. Alles Open Source.{{en}}The projects of MirraNET: the smart home STEM with the assistant Mirra, the media server FreeX, the office suite Ondura with Ondura Server, the language learning app Parla, the firmware tool Obsidia and a set of Java libraries. All open source.{{/}}">
   <meta property="og:title" content="MirraNET">
   <meta property="og:description" content="{{de}}STEM, Mirra, FreeX, Ondura, Parla und Obsidia – alle Projekte an einem Ort.{{en}}STEM, Mirra, FreeX, Ondura, Parla and Obsidia – all projects in one place.{{/}}">
   <meta property="og:image" content="https://www.mirranet.de/assets/brand/social-preview.png">
@@ -73,8 +73,8 @@
                 <p class="project__kind">{{de}}Medienserver{{en}}Media server{{/}}</p>
               </div>
             </div>
-            <p>{{de}}Filme und Serien von der eigenen Festplatte, mit Covern und Infos – im Browser, auf dem Fernseher, am Handy, am PC und in Kodi.{{en}}Movies and TV shows from your own drives, with artwork and details – in the browser, on the TV, on your phone, on the desktop and in Kodi.{{/}}</p>
-            <ul class="tags"><li>Rust</li><li>Web · TV · Android · iOS · Kodi</li></ul>
+            <p>{{de}}Filme und Serien von der eigenen Festplatte, mit Covern und Infos – im Browser, auf dem Fernseher, am Handy, am PC und in Kodi. Mit FreeXHT wird ein Raspberry Pi zur Box, die direkt in die TV-Oberfläche startet.{{en}}Movies and TV shows from your own drives, with artwork and details – in the browser, on the TV, on your phone, on the desktop and in Kodi. FreeXHT turns a Raspberry Pi into a box that boots straight into the TV interface.{{/}}</p>
+            <ul class="tags"><li>Rust</li><li>Web · TV · Android · iOS · Kodi</li><li>Raspberry Pi</li></ul>
             <p class="project__meta" data-version="freex"></p>
             <div class="project__links">
               <a href="https://freex.mirranet.de/">freex.mirranet.de</a>
@@ -90,11 +90,12 @@
                 <p class="project__kind">{{de}}Office-Suite{{en}}Office suite{{/}}</p>
               </div>
             </div>
-            <p>{{de}}Mail mit Kalender und Kontakten, dazu Text, Tabellen und Präsentationen. Läuft unter Windows, macOS und Linux und kommt mit Exchange, IMAP und OneDrive klar.{{en}}Mail with calendar and contacts, plus documents, spreadsheets and presentations. Runs on Windows, macOS and Linux and works with Exchange, IMAP and OneDrive.{{/}}</p>
-            <ul class="tags"><li>TypeScript</li><li>Rust</li><li>Windows · macOS · Linux</li></ul>
+            <p>{{de}}Mail mit Kalender und Kontakten, dazu Text, Tabellen, Präsentationen, PDF, Notizen, Planner, Diagramme und Formulare. Läuft unter Windows, macOS und Linux und kommt mit Exchange, IMAP und OneDrive klar. Ondura Server bringt Mail, Kalender, Dateien, Teamseiten, Chat und Meetings für die eigene Domain mit.{{en}}Mail with calendar and contacts, plus documents, spreadsheets, presentations, PDF, notes, planner, diagrams and forms. Runs on Windows, macOS and Linux and works with Exchange, IMAP and OneDrive. Ondura Server adds mail, calendars, files, team sites, chat and meetings for your own domain.{{/}}</p>
+            <ul class="tags"><li>TypeScript</li><li>Rust</li><li>Windows · macOS · Linux</li><li>Server</li></ul>
             <p class="project__meta" data-version="ondura"></p>
             <div class="project__links">
               <a href="https://ondura.mirranet.de/">ondura.mirranet.de</a>
+              <a href="https://apps.microsoft.com/detail/9nzhmbcz0v85">Microsoft Store</a>
               <a href="https://github.com/Ondura-Suite">GitHub</a>
             </div>
           </article>
@@ -123,7 +124,7 @@
                 <p class="project__kind">{{de}}Firmware für iPhone und iPad{{en}}Firmware for iPhone and iPad{{/}}</p>
               </div>
             </div>
-            <p>{{de}}Erkennt iPhones und iPads auch im Recovery- und DFU-Modus, zeigt, welche Firmware Apple gerade signiert, lädt sie herunter und spielt sie mit einem Klick auf – als Update oder als saubere Neuinstallation.{{en}}Detects iPhones and iPads, in recovery and DFU mode too, shows which firmware Apple currently signs, downloads it and installs it with one click – as an update or as a clean restore.{{/}}</p>
+            <p>{{de}}Erkennt iPhones und iPads auch im Recovery- und DFU-Modus, zeigt, welche Firmware Apple gerade signiert, lädt sie herunter und spielt sie mit einem Klick auf – als Update oder als saubere Neuinstallation. Dazu Backups, Akku-Diagnose und App-Verwaltung.{{en}}Detects iPhones and iPads, in recovery and DFU mode too, shows which firmware Apple currently signs, downloads it and installs it with one click – as an update or as a clean restore. Backups, battery diagnostics and app management are built in.{{/}}</p>
             <ul class="tags"><li>Rust</li><li>Windows · macOS · Linux</li></ul>
             <p class="project__meta" data-version="obsidia"></p>
             <div class="project__links">
@@ -220,7 +221,7 @@
         </div>
 
         <div class="maven">
-          <p>{{de}}<strong>APT-Quelle</strong> – für Debian 12+ und Ubuntu 22.04+:{{en}}<strong>APT repository</strong> – for Debian 12+ and Ubuntu 22.04+:{{/}}</p>
+          <p>{{de}}<strong>APT-Quelle</strong> – für Debian 12+ und Ubuntu 22.04+. Der Kanal <code>stable</code> enthält die veröffentlichten Versionen:{{en}}<strong>APT repository</strong> – for Debian 12+ and Ubuntu 22.04+. The <code>stable</code> channel holds the released versions:{{/}}</p>
           <div class="maven__box">
             <pre><code>sudo install -d /etc/apt/keyrings
 sudo curl -fsSL https://apt.mirranet.de/mirranet.gpg -o /etc/apt/keyrings/mirranet.gpg
@@ -229,7 +230,20 @@ echo "deb [signed-by=/etc/apt/keyrings/mirranet.gpg] https://apt.mirranet.de sta
 sudo apt update</code></pre>
             <button class="copy" type="button" data-copy>{{de}}Kopieren{{en}}Copy{{/}}</button>
           </div>
-          <p class="maven__after">{{de}}Danach zum Beispiel <code>sudo apt install freex-media-server</code> oder <code>sudo apt install parla</code>. Updates kommen mit <code>sudo apt upgrade</code>.{{en}}Then, for example, <code>sudo apt install freex-media-server</code> or <code>sudo apt install parla</code>. Updates arrive with <code>sudo apt upgrade</code>.{{/}}</p>
+          <p class="maven__after">{{de}}Danach zum Beispiel <code>sudo apt install freex-media-server</code>, <code>sudo apt install ondura-server</code> oder <code>sudo apt install parla</code>. Updates kommen mit <code>sudo apt upgrade</code>.{{en}}Then, for example, <code>sudo apt install freex-media-server</code>, <code>sudo apt install ondura-server</code> or <code>sudo apt install parla</code>. Updates arrive with <code>sudo apt upgrade</code>.{{/}}</p>
+        </div>
+
+        <div class="maven">
+          <p>{{de}}<strong>Entwicklungs-Builds</strong> – der Kanal <code>dev</code> bekommt jeden Stand aus <code>main</code>, noch bevor er veröffentlicht wird – bisher für Ondura und Ondura Server. Zum Testen gedacht, nicht für den täglichen Betrieb:{{en}}<strong>Development builds</strong> – the <code>dev</code> channel gets every build of <code>main</code>, before it is released – so far for Ondura and Ondura Server. Meant for testing, not for everyday use:{{/}}</p>
+          <div class="maven__box">
+            <pre><code>sudo install -d /etc/apt/keyrings
+sudo curl -fsSL https://apt.mirranet.de/mirranet.gpg -o /etc/apt/keyrings/mirranet.gpg
+echo "deb [signed-by=/etc/apt/keyrings/mirranet.gpg] https://apt.mirranet.de dev main" \
+    | sudo tee /etc/apt/sources.list.d/mirranet-dev.list
+sudo apt update</code></pre>
+            <button class="copy" type="button" data-copy>{{de}}Kopieren{{en}}Copy{{/}}</button>
+          </div>
+          <p class="maven__after">{{de}}Sind <code>stable</code> und <code>dev</code> beide eingetragen, installiert apt jeweils die neuere Version – also den letzten Entwicklungs-Build, bis ein Release ihn überholt. Zurück zu den Releases: <code>mirranet-dev.list</code> löschen und die stabile Version gezielt installieren, etwa <code>sudo apt install ondura-server=&lt;version&gt;-1</code>.{{en}}With both <code>stable</code> and <code>dev</code> in the sources, apt installs whichever version is newer – the latest development build, until a release overtakes it. To go back to releases, delete <code>mirranet-dev.list</code> and install the stable version explicitly, e.g. <code>sudo apt install ondura-server=&lt;version&gt;-1</code>.{{/}}</p>
         </div>
       </div>
     </section>
