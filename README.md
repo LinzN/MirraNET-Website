@@ -24,7 +24,7 @@ The site uses the same material as the apps and the [Ondura website](https://ond
 
 ## How it stays in sync
 
-The MirraNET mark, the STEM icon and the social preview live in this repository (`src/static/assets/brand/`). Everything about the other projects comes from their own repositories every time the site is deployed:
+The MirraNET mark, the STEM icon, the logo of Mirra's PrintLab (a copy of the one on [mirras-printlab.de](https://www.mirras-printlab.de/)) and the social preview live in this repository (`src/static/assets/brand/`). Everything about the other projects comes from their own repositories every time the site is deployed:
 
 | What | Source | Lands in |
 | --- | --- | --- |

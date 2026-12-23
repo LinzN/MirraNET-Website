@@ -188,11 +188,12 @@ code, pre { font-family: ui-monospace, "SF Mono", "Cascadia Code", Consolas, mon
   font-size: 1rem;
   padding: 7px 12px;
   border-radius: var(--radius-control);
+  white-space: nowrap;
 }
 .nav a:hover { color: var(--ink); background: color-mix(in srgb, var(--base) 9%, transparent); }
 .nav .nav__cta { margin-left: 8px; font-weight: 500; }
 
-@media (max-width: 860px) { .nav a:not(.nav__cta) { display: none; } }
+@media (max-width: 960px) { .nav a:not(.nav__cta) { display: none; } }
 @media (max-width: 420px) {
   .top__row { gap: 10px; padding-left: 12px; }
   .top__end { gap: 8px; }
@@ -549,6 +550,26 @@ code, pre { font-family: ui-monospace, "SF Mono", "Cascadia Code", Consolas, mon
 .copy:focus-visible { outline-color: #f7a552; }
 /* On narrow screens the copy button sits above the code instead of over it. */
 @media (max-width: 600px) { .maven__box pre { padding: 56px 16px 16px; } }
+
+/* ---------- Mirra's PrintLab ---------- */
+
+.printlab {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+  padding: clamp(24px, 4.5vw, 56px);
+  background:
+    radial-gradient(70% 110% at 100% 50%, color-mix(in srgb, var(--light) 34%, transparent), transparent 78%),
+    var(--pane);
+}
+.printlab__kind { margin-bottom: 10px; font-weight: 500; color: var(--accent); }
+.printlab__text > p:not([class]) { margin-top: 14px; max-width: 44rem; color: var(--ink-soft); }
+.printlab__logo { width: min(100%, 300px); justify-self: center; }
+@media (max-width: 760px) {
+  .printlab { grid-template-columns: minmax(0, 1fr); }
+  .printlab__logo { order: -1; width: 112px; justify-self: start; }
+}
 
 /* ---------- Contact ---------- */
 
