@@ -18,6 +18,10 @@ Which language a visitor gets:
 2. Otherwise the browser's preferred language decides: German (`de-*`) gets `/de/`, everything else gets English.
 3. German pages never redirect a visitor who hasn't chosen, so shared `/de/` links stay German.
 
+## Look
+
+The site uses the same material as the apps and the [Ondura website](https://ondura.mirranet.de/): panes of frosted glass over a coloured glow, light or dark depending on the system. `data-tone` on an element picks the colours of a project; each project has three (`--light`, `--base`, `--deep`), defined at the top of `src/static/assets/css/site.css`.
+
 ## How it stays in sync
 
 The MirraNET mark, the STEM icon and the social preview live in this repository (`src/static/assets/brand/`). Everything about the other projects comes from their own repositories every time the site is deployed:
@@ -25,12 +29,13 @@ The MirraNET mark, the STEM icon and the social preview live in this repository 
 | What | Source | Lands in |
 | --- | --- | --- |
 | FreeX icon | [Freex-Media-Server](https://github.com/FreeX-Studio/Freex-Media-Server) `docs/brand/freex-app-icon.svg` | `site/assets/brand/freex.svg` |
-| Ondura icon | [Ondura-Core](https://github.com/Ondura-Suite/Ondura-Core) `apps/ondura/public/ondura.svg` | `site/assets/brand/ondura.svg` |
+| Ondura icon | [Ondura-Core](https://github.com/Ondura-Suite/Ondura-Core) `apps/ondura/public/ondura.svg`, for dark backgrounds `apps/ondura/public/dark/ondura.svg` | `site/assets/brand/ondura.svg`, `site/assets/brand/dark/ondura.svg` |
 | Parla icon | [parla](https://github.com/Parla-Studio/parla) `docs/logo.svg` | `site/assets/brand/parla.svg` |
 | Obsidia icon | [Obsidia](https://github.com/LinzN/Obsidia) `assets/logo.svg` | `site/assets/brand/obsidia.svg` |
+| Screenshots | FreeX, Ondura and Parla `docs/screenshots/`, Obsidia `docs/screenshot.png` | `site/assets/screens/` |
 | Latest release, language and last activity of every listed repository | GitHub API | `site/projects.json` |
 
-A missing icon is reported in the build log and replaced by the MirraNET mark, so a renamed file in one project never breaks the site. The list of repositories is at the top of [`scripts/sync-projects.sh`](scripts/sync-projects.sh); a new project needs an entry there and a card in `src/pages/index.html`.
+A missing icon is reported in the build log and replaced by the MirraNET mark, and a missing screenshot is left out, so a renamed file in one project never breaks the site. The lists of icons, screenshots and repositories are in [`scripts/sync-projects.sh`](scripts/sync-projects.sh); a new project needs an entry there and a card in `src/pages/index.html`.
 
 The workflow [`deploy.yml`](.github/workflows/deploy.yml) builds the pages, runs the sync script and publishes `site/` to GitHub Pages:
 
@@ -86,7 +91,7 @@ src/
   static/             copied as-is: CSS, JS, brand, font (Outfit, SIL OFL 1.1), 404, CNAME
 scripts/
   build.py            renders src/ into site/ (en at /, de at /de/)
-  sync-projects.sh    adds the project icons and projects.json
+  sync-projects.sh    adds the project icons, screenshots and projects.json
 site/                 build output, not committed
 ```
 

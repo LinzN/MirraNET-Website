@@ -14,189 +14,224 @@
 {{> header}}
 
   <main id="content">
-    <section class="hero">
-      <div class="wrap hero__grid">
-        <div class="hero__text">
-          <h1>{{de}}Alle Projekte<br><span class="grad">an einem Ort.</span>{{en}}All projects,<br><span class="grad">in one place.</span>{{/}}</h1>
-          <p class="hero__lede">{{de}}MirraNET umfasst das Smart Home STEM mit der Assistentin Mirra, den Medienserver FreeX, die Office-Suite Ondura, die Sprachlern-App Parla und das Firmware-Tool Obsidia – dazu die Bibliotheken, die dabei entstanden sind. Der Code liegt offen auf GitHub.{{en}}MirraNET covers the smart home STEM with the assistant Mirra, the media server FreeX, the office suite Ondura, the language learning app Parla and the firmware tool Obsidia – plus the libraries that came out of them. The code is open on GitHub.{{/}}</p>
-          <div class="hero__actions">
+    <section class="hero" data-tone="mirranet">
+      <div class="wrap">
+        <div class="hero__grid">
+          <div class="hero__text">
+            <h1>{{de}}Alle Projekte<br>an einem Ort.{{en}}All projects,<br>in one place.{{/}}</h1>
+            <p class="hero__lede">{{de}}MirraNET umfasst das Smart Home STEM mit der Assistentin Mirra, den Medienserver FreeX, die Office-Suite Ondura, die Sprachlern-App Parla und das Firmware-Tool Obsidia – dazu die Bibliotheken, die dabei entstanden sind. Der Code liegt offen auf GitHub.{{en}}MirraNET covers the smart home STEM with the assistant Mirra, the media server FreeX, the office suite Ondura, the language learning app Parla and the firmware tool Obsidia – plus the libraries that came out of them. The code is open on GitHub.{{/}}</p>
+            <div class="hero__actions">
             <a class="btn btn--primary" href="#projects">{{de}}Zu den Projekten{{en}}See the projects{{/}}</a>
             <a class="btn btn--ghost" href="https://github.com/LinzN">GitHub</a>
           </div>
-        </div>
+          </div>
 
-        <div class="hero__art" aria-hidden="true">
-          <div class="orbit">
-            <svg class="orbit__lines" viewBox="0 0 400 400">
-              <path d="M200 200 L200 48"/><path d="M200 200 L344.6 153"/><path d="M200 200 L289.3 322.9"/><path d="M200 200 L110.7 322.9"/><path d="M200 200 L55.4 153"/>
-              <path class="orbit__pulse" d="M200 200 L200 48"/><path class="orbit__pulse" d="M200 200 L344.6 153"/><path class="orbit__pulse" d="M200 200 L289.3 322.9"/>
-              <path class="orbit__pulse" d="M200 200 L110.7 322.9"/><path class="orbit__pulse" d="M200 200 L55.4 153"/>
+          <!-- Two hexagons in the way of the app icons: colour behind, frosted glass in front, with the mark as its rim. -->
+          <div class="emblem" aria-hidden="true">
+            <svg viewBox="0 0 440 440">
+              <defs>
+                <linearGradient id="e-back" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#f8bd5e"/><stop offset="0.45" stop-color="#e8663c"/><stop offset="1" stop-color="#b3202f"/></linearGradient>
+                <linearGradient id="e-sheen" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.5"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.14"/><stop offset="1" stop-color="#fff" stop-opacity="0.04"/></linearGradient>
+                <filter id="e-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="20"/></filter>
+                <path id="e-hex" d="M155.1 4.0Q162 0 168.9 4.0L317.1 89.5Q324 93.5 324.0 101.5L324.0 272.5Q324 280.5 317.1 284.5L168.9 370.0Q162 374 155.1 370.0L6.9 284.5Q0 280.5 0.0 272.5L0.0 101.5Q0 93.5 6.9 89.5Z"/>
+                <clipPath id="e-front"><use href="#e-hex" x="8" y="60"/></clipPath>
+              </defs>
+              <use href="#e-hex" x="108" y="6" fill="url(#e-back)"/>
+              <g clip-path="url(#e-front)">
+                <use class="emblem__base" href="#e-hex" x="8" y="60"/>
+                <use href="#e-hex" x="108" y="6" fill="url(#e-back)" filter="url(#e-blur)"/>
+                <use href="#e-hex" x="8" y="60" fill="url(#e-sheen)"/>
+              </g>
             </svg>
-            <img class="orbit__core" src="{{base}}assets/brand/mirranet-mark.svg" alt="" width="160" height="160">
-            <span class="orbit__node orbit__node--1"><img src="{{base}}assets/brand/stem.svg" alt="" width="44" height="44">STEM</span>
-            <span class="orbit__node orbit__node--2"><img src="{{base}}assets/brand/freex.svg" alt="" width="44" height="44">FreeX</span>
-            <span class="orbit__node orbit__node--3"><img src="{{base}}assets/brand/ondura.svg" alt="" width="44" height="44">Ondura</span>
-            <span class="orbit__node orbit__node--4"><img src="{{base}}assets/brand/obsidia.svg" alt="" width="44" height="44">Obsidia</span>
-            <span class="orbit__node orbit__node--5"><img src="{{base}}assets/brand/parla.svg" alt="" width="44" height="44">Parla</span>
+            <span class="emblem__mark"></span>
           </div>
         </div>
+
+        <nav class="tiles" aria-label="{{de}}Projekte{{en}}Projects{{/}}">
+          <a class="tile pane" href="#freex" data-tone="freex">
+            <img src="{{base}}assets/brand/freex.svg" alt="" width="52" height="52">
+            <span><strong>FreeX</strong>{{de}}Medienserver{{en}}Media server{{/}}</span>
+          </a>
+          <a class="tile pane" href="#ondura" data-tone="ondura">
+            <picture><source media="(prefers-color-scheme: dark)" srcset="{{base}}assets/brand/dark/ondura.svg"><img src="{{base}}assets/brand/ondura.svg" alt="" width="52" height="52"></picture>
+            <span><strong>Ondura</strong>{{de}}Office-Suite{{en}}Office suite{{/}}</span>
+          </a>
+          <a class="tile pane" href="#parla" data-tone="parla">
+            <img src="{{base}}assets/brand/parla.svg" alt="" width="52" height="52">
+            <span><strong>Parla</strong>{{de}}Sprachen lernen{{en}}Language learning{{/}}</span>
+          </a>
+          <a class="tile pane" href="#obsidia" data-tone="obsidia">
+            <img src="{{base}}assets/brand/obsidia.svg" alt="" width="52" height="52">
+            <span><strong>Obsidia</strong>{{de}}iPhone-Firmware{{en}}iPhone firmware{{/}}</span>
+          </a>
+          <a class="tile pane" href="#stem" data-tone="stem">
+            <img src="{{base}}assets/brand/stem.svg" alt="" width="52" height="52">
+            <span><strong>STEM &amp; Mirra</strong>Smart Home</span>
+          </a>
+        </nav>
       </div>
     </section>
 
-    <section id="projects" class="section">
+    <section id="projects" class="section section--projects" data-tone="ondura">
       <div class="wrap">
         <h2 class="section__title">{{de}}Projekte{{en}}Projects{{/}}</h2>
 
         <div class="projects">
-          <article class="project project--stem">
-            <div class="project__head">
-              <img src="{{base}}assets/brand/stem.svg" alt="" width="56" height="56">
-              <div>
-                <h3>STEM &amp; Mirra</h3>
-                <p class="project__kind">Smart Home</p>
+          <article id="freex" class="project project--wide pane" data-tone="freex">
+            <div class="project__text">
+              <div class="project__head">
+                <img src="{{base}}assets/brand/freex.svg" alt="" width="56" height="56">
+                <div>
+                  <h3>FreeX</h3>
+                  <p class="project__kind">{{de}}Medienserver{{en}}Media server{{/}}</p>
+                </div>
+              </div>
+              <p>{{de}}Filme und Serien von der eigenen Festplatte, mit Covern und Infos – im Browser, auf dem Fernseher, am Handy, am PC und in Kodi. Mit FreeXHT wird ein Raspberry Pi zur Box, die direkt in die TV-Oberfläche startet.{{en}}Movies and TV shows from your own drives, with artwork and details – in the browser, on the TV, on your phone, on the desktop and in Kodi. FreeXHT turns a Raspberry Pi into a box that boots straight into the TV interface.{{/}}</p>
+              <ul class="tags"><li>Rust</li><li>Web · TV · Android · iOS · Kodi</li><li>Raspberry Pi</li></ul>
+              <p class="project__meta" data-version="freex"></p>
+              <div class="project__links">
+                <a href="https://freex.mirranet.de/">freex.mirranet.de</a>
+                <a href="https://github.com/FreeX-Studio">GitHub</a>
               </div>
             </div>
-            <p>{{de}}Ein Java-Framework, das Schalter, Thermostate, Sensoren, 3D-Drucker und Klimaanlagen im Haus steuert. Mirra ist die KI-Assistentin dazu – ihr schreibt man einfach auf Discord oder WhatsApp.{{en}}A Java framework that runs the switches, thermostats, sensors, 3D printers and air conditioners in a house. Mirra is the AI assistant that goes with it – you just message her on Discord or WhatsApp.{{/}}</p>
-            <ul class="tags"><li>Java</li><li>MQTT</li><li>OpenAI</li></ul>
-            <p class="project__meta" data-version="stem"></p>
-            <div class="project__links">
-              <a href="#stem">{{de}}Mehr dazu{{en}}More{{/}}</a>
-              <a href="https://github.com/LinzN/Stem">GitHub</a>
-            </div>
+            <figure class="project__shot">
+              <img src="{{base}}assets/screens/freex.png" width="2880" height="1800" loading="lazy" alt="{{de}}Startseite von FreeX mit angefangenen Filmen und neuen Titeln{{en}}FreeX home screen with films in progress and recently added titles{{/}}">
+            </figure>
           </article>
-
-          <article class="project project--freex">
-            <div class="project__head">
-              <img src="{{base}}assets/brand/freex.svg" alt="" width="56" height="56">
-              <div>
-                <h3>FreeX</h3>
-                <p class="project__kind">{{de}}Medienserver{{en}}Media server{{/}}</p>
+          <article id="ondura" class="project project--wide pane" data-tone="ondura">
+            <div class="project__text">
+              <div class="project__head">
+                <picture><source media="(prefers-color-scheme: dark)" srcset="{{base}}assets/brand/dark/ondura.svg"><img src="{{base}}assets/brand/ondura.svg" alt="" width="56" height="56"></picture>
+                <div>
+                  <h3>Ondura</h3>
+                  <p class="project__kind">{{de}}Office-Suite{{en}}Office suite{{/}}</p>
+                </div>
+              </div>
+              <p>{{de}}Mail mit Kalender und Kontakten, dazu Text, Tabellen, Präsentationen, PDF, Notizen, Planner, Diagramme und Formulare. Läuft unter Windows, macOS und Linux und kommt mit Exchange, IMAP und OneDrive klar. Ondura Server bringt Mail, Kalender, Dateien, Teamseiten, Chat und Meetings für die eigene Domain mit.{{en}}Mail with calendar and contacts, plus documents, spreadsheets, presentations, PDF, notes, planner, diagrams and forms. Runs on Windows, macOS and Linux and works with Exchange, IMAP and OneDrive. Ondura Server adds mail, calendars, files, team sites, chat and meetings for your own domain.{{/}}</p>
+              <ul class="tags"><li>TypeScript</li><li>Rust</li><li>Windows · macOS · Linux</li><li>Server</li></ul>
+              <p class="project__meta" data-version="ondura"></p>
+              <div class="project__links">
+                <a href="https://ondura.mirranet.de/">ondura.mirranet.de</a>
+                <a href="https://apps.microsoft.com/detail/9nzhmbcz0v85">Microsoft Store</a>
+                <a href="https://github.com/Ondura-Suite">GitHub</a>
               </div>
             </div>
-            <p>{{de}}Filme und Serien von der eigenen Festplatte, mit Covern und Infos – im Browser, auf dem Fernseher, am Handy, am PC und in Kodi. Mit FreeXHT wird ein Raspberry Pi zur Box, die direkt in die TV-Oberfläche startet.{{en}}Movies and TV shows from your own drives, with artwork and details – in the browser, on the TV, on your phone, on the desktop and in Kodi. FreeXHT turns a Raspberry Pi into a box that boots straight into the TV interface.{{/}}</p>
-            <ul class="tags"><li>Rust</li><li>Web · TV · Android · iOS · Kodi</li><li>Raspberry Pi</li></ul>
-            <p class="project__meta" data-version="freex"></p>
-            <div class="project__links">
-              <a href="https://freex.mirranet.de/">freex.mirranet.de</a>
-              <a href="https://github.com/FreeX-Studio">GitHub</a>
-            </div>
+            <figure class="project__shot">
+              <picture><source media="(prefers-color-scheme: dark)" srcset="{{base}}assets/screens/ondura-dark.png"><img src="{{base}}assets/screens/ondura.png" width="1440" height="900" loading="lazy" alt="{{de}}Ondura auf dem Desktop{{en}}Ondura on the desktop{{/}}"></picture>
+            </figure>
           </article>
-
-          <article class="project project--ondura">
-            <div class="project__head">
-              <img src="{{base}}assets/brand/ondura.svg" alt="" width="56" height="56">
-              <div>
-                <h3>Ondura</h3>
-                <p class="project__kind">{{de}}Office-Suite{{en}}Office suite{{/}}</p>
+          <article id="parla" class="project pane" data-tone="parla">
+            <div class="project__text">
+              <div class="project__head">
+                <img src="{{base}}assets/brand/parla.svg" alt="" width="56" height="56">
+                <div>
+                  <h3>Parla</h3>
+                  <p class="project__kind">{{de}}Sprachen lernen{{en}}Language learning{{/}}</p>
+                </div>
+              </div>
+              <p>{{de}}Sprachen lernen in kurzen Lektionen – ohne Werbung, Edelsteine und Ranglisten. Für Android, iPhone, Windows und Linux, mit einem eigenen Server, der den Fortschritt speichert.{{en}}Learn languages in short lessons – without ads, gems or leaderboards. For Android, iPhone, Windows and Linux, with its own server that keeps your progress.{{/}}</p>
+              <ul class="tags"><li>Kotlin</li><li>SwiftUI</li><li>Rust</li></ul>
+              <p class="project__meta" data-version="parla"></p>
+              <div class="project__links">
+                <a href="https://github.com/Parla-Studio/parla">GitHub</a>
               </div>
             </div>
-            <p>{{de}}Mail mit Kalender und Kontakten, dazu Text, Tabellen, Präsentationen, PDF, Notizen, Planner, Diagramme und Formulare. Läuft unter Windows, macOS und Linux und kommt mit Exchange, IMAP und OneDrive klar. Ondura Server bringt Mail, Kalender, Dateien, Teamseiten, Chat und Meetings für die eigene Domain mit.{{en}}Mail with calendar and contacts, plus documents, spreadsheets, presentations, PDF, notes, planner, diagrams and forms. Runs on Windows, macOS and Linux and works with Exchange, IMAP and OneDrive. Ondura Server adds mail, calendars, files, team sites, chat and meetings for your own domain.{{/}}</p>
-            <ul class="tags"><li>TypeScript</li><li>Rust</li><li>Windows · macOS · Linux</li><li>Server</li></ul>
-            <p class="project__meta" data-version="ondura"></p>
-            <div class="project__links">
-              <a href="https://ondura.mirranet.de/">ondura.mirranet.de</a>
-              <a href="https://apps.microsoft.com/detail/9nzhmbcz0v85">Microsoft Store</a>
-              <a href="https://github.com/Ondura-Suite">GitHub</a>
-            </div>
+            <figure class="project__shot project__shot--phones">
+              <img src="{{base}}assets/screens/parla-lesson.png" width="780" height="1688" loading="lazy" alt="{{de}}Eine Übung in Parla{{en}}An exercise in Parla{{/}}">
+              <img src="{{base}}assets/screens/parla-learn.png" width="780" height="1688" loading="lazy" alt="{{de}}Lektionen in Parla{{en}}Lessons in Parla{{/}}">
+              <img src="{{base}}assets/screens/parla-progress.png" width="780" height="1688" loading="lazy" alt="{{de}}Fortschritt in Parla{{en}}Progress in Parla{{/}}">
+            </figure>
           </article>
-
-          <article class="project project--parla">
-            <div class="project__head">
-              <img src="{{base}}assets/brand/parla.svg" alt="" width="56" height="56">
-              <div>
-                <h3>Parla</h3>
-                <p class="project__kind">{{de}}Sprachen lernen{{en}}Language learning{{/}}</p>
+          <article id="obsidia" class="project pane" data-tone="obsidia">
+            <div class="project__text">
+              <div class="project__head">
+                <img src="{{base}}assets/brand/obsidia.svg" alt="" width="56" height="56">
+                <div>
+                  <h3>Obsidia</h3>
+                  <p class="project__kind">{{de}}Firmware für iPhone und iPad{{en}}Firmware for iPhone and iPad{{/}}</p>
+                </div>
+              </div>
+              <p>{{de}}Erkennt iPhones und iPads auch im Recovery- und DFU-Modus, zeigt, welche Firmware Apple gerade signiert, lädt sie herunter und spielt sie mit einem Klick auf – als Update oder als saubere Neuinstallation. Dazu Backups, Akku-Diagnose und App-Verwaltung.{{en}}Detects iPhones and iPads, in recovery and DFU mode too, shows which firmware Apple currently signs, downloads it and installs it with one click – as an update or as a clean restore. Backups, battery diagnostics and app management are built in.{{/}}</p>
+              <ul class="tags"><li>Rust</li><li>Windows · macOS · Linux</li></ul>
+              <p class="project__meta" data-version="obsidia"></p>
+              <div class="project__links">
+                <a href="https://apps.microsoft.com/detail/9nsg9p945vbz">Microsoft Store</a>
+                <a href="https://github.com/LinzN/Obsidia/releases">{{de}}Download{{en}}Download{{/}}</a>
+                <a href="https://github.com/LinzN/Obsidia">GitHub</a>
               </div>
             </div>
-            <p>{{de}}Sprachen lernen in kurzen Lektionen – ohne Werbung, Edelsteine und Ranglisten. Für Android, iPhone, Windows und Linux, mit einem eigenen Server, der den Fortschritt speichert.{{en}}Learn languages in short lessons – without ads, gems or leaderboards. For Android, iPhone, Windows and Linux, with its own server that keeps your progress.{{/}}</p>
-            <ul class="tags"><li>Kotlin</li><li>SwiftUI</li><li>Rust</li></ul>
-            <p class="project__meta" data-version="parla"></p>
-            <div class="project__links">
-              <a href="https://github.com/Parla-Studio/parla">GitHub</a>
-            </div>
-          </article>
-
-          <article class="project project--obsidia">
-            <div class="project__head">
-              <img src="{{base}}assets/brand/obsidia.svg" alt="" width="56" height="56">
-              <div>
-                <h3>Obsidia</h3>
-                <p class="project__kind">{{de}}Firmware für iPhone und iPad{{en}}Firmware for iPhone and iPad{{/}}</p>
-              </div>
-            </div>
-            <p>{{de}}Erkennt iPhones und iPads auch im Recovery- und DFU-Modus, zeigt, welche Firmware Apple gerade signiert, lädt sie herunter und spielt sie mit einem Klick auf – als Update oder als saubere Neuinstallation. Dazu Backups, Akku-Diagnose und App-Verwaltung.{{en}}Detects iPhones and iPads, in recovery and DFU mode too, shows which firmware Apple currently signs, downloads it and installs it with one click – as an update or as a clean restore. Backups, battery diagnostics and app management are built in.{{/}}</p>
-            <ul class="tags"><li>Rust</li><li>Windows · macOS · Linux</li></ul>
-            <p class="project__meta" data-version="obsidia"></p>
-            <div class="project__links">
-              <a href="https://apps.microsoft.com/detail/9nsg9p945vbz">Microsoft Store</a>
-              <a href="https://github.com/LinzN/Obsidia/releases">{{de}}Download{{en}}Download{{/}}</a>
-              <a href="https://github.com/LinzN/Obsidia">GitHub</a>
-            </div>
+            <figure class="project__shot">
+              <img src="{{base}}assets/screens/obsidia.png" width="1440" height="900" loading="lazy" alt="{{de}}Obsidia mit der Firmware-Auswahl für ein iPhone{{en}}Obsidia showing the firmware available for an iPhone{{/}}">
+            </figure>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="stem" class="section section--band">
-      <div class="wrap">
-        <h2 class="section__title">STEM &amp; Mirra</h2>
-        <p class="section__intro">{{de}}In STEM ist jedes Gerät und jeder Dienst ein Plugin, STEM hält alles zusammen. Mirra ist eine KI-Assistentin, die STEM bedienen kann – statt eine App zu öffnen, schreibt man ihr einfach.{{en}}In STEM, every device and service is a plugin, and STEM holds them together. Mirra is an AI assistant who can operate STEM – instead of opening an app, you just write to her.{{/}}</p>
-
-        <div class="split">
-          <div class="split__col">
+    <section id="stem" class="section" data-tone="stem">
+      <div class="wrap split">
+        <div class="split__head">
+          <img src="{{base}}assets/brand/stem.svg" alt="" width="64" height="64">
+          <h2>STEM &amp; Mirra</h2>
+          <p>{{de}}Ein Java-Framework, das Schalter, Thermostate, Sensoren, 3D-Drucker und Klimaanlagen im Haus steuert. Mirra ist die KI-Assistentin dazu – ihr schreibt man einfach auf Discord oder WhatsApp.{{en}}A Java framework that runs the switches, thermostats, sensors, 3D printers and air conditioners in a house. Mirra is the AI assistant that goes with it – you just message her on Discord or WhatsApp.{{/}}</p>
+          <ul class="tags"><li>Java</li><li>MQTT</li><li>OpenAI</li></ul>
+          <p class="project__meta" data-version="stem"></p>
+          <div class="split__links">
+            <a class="btn btn--ghost" href="https://github.com/LinzN/Stem">STEM {{de}}auf GitHub{{en}}on GitHub{{/}}</a>
+            <a class="btn btn--ghost" href="https://github.com/LinzN/mirra">Mirra {{de}}auf GitHub{{en}}on GitHub{{/}}</a>
+          </div>
+        </div>
+        <div class="split__body pane">
+          <p class="split__intro">{{de}}In STEM ist jedes Gerät und jeder Dienst ein Plugin, STEM hält alles zusammen. Mirra ist eine KI-Assistentin, die STEM bedienen kann – statt eine App zu öffnen, schreibt man ihr einfach.{{en}}In STEM, every device and service is a plugin, and STEM holds them together. Mirra is an AI assistant who can operate STEM – instead of opening an app, you just write to her.{{/}}</p>
+          <div class="feature">
             <h3>STEM</h3>
             <ul class="checks">
-              <li>{{de}}Geräte kommen über MQTT rein: Tasmota- und Zigbee-Schalter, Sensoren, Thermostate, die USV, 3D-Drucker und Klimaanlagen (<a href="https://github.com/LinzN/Home-devices">home-devices</a>).{{en}}Devices come in over MQTT: Tasmota and Zigbee switches, sensors, thermostats, the UPS, 3D printers and air conditioners (<a href="https://github.com/LinzN/Home-devices">home-devices</a>).{{/}}</li>
-              <li>{{de}}Profile wie Homeoffice, Urlaub oder Standby schalten mehrere Geräte auf einmal.{{en}}Profiles such as home office, holiday or standby switch several devices at once.{{/}}</li>
-              <li>{{de}}Das Dashboard kommt direkt aus STEM, mit Login (<a href="https://github.com/LinzN/web-dashboard">web-dashboard</a>).{{en}}The dashboard is served straight from STEM, with a login (<a href="https://github.com/LinzN/web-dashboard">web-dashboard</a>).{{/}}</li>
-              <li>{{de}}Eigene Plugins schreibt man gegen <code>stem-api</code>, eine kleine API mit Scheduler und MQTT.{{en}}You write your own plugins against <code>stem-api</code>, a small API with a scheduler and MQTT.{{/}}</li>
-            </ul>
+            <li>{{de}}Geräte kommen über MQTT rein: Tasmota- und Zigbee-Schalter, Sensoren, Thermostate, die USV, 3D-Drucker und Klimaanlagen (<a href="https://github.com/LinzN/Home-devices">home-devices</a>).{{en}}Devices come in over MQTT: Tasmota and Zigbee switches, sensors, thermostats, the UPS, 3D printers and air conditioners (<a href="https://github.com/LinzN/Home-devices">home-devices</a>).{{/}}</li>
+            <li>{{de}}Profile wie Homeoffice, Urlaub oder Standby schalten mehrere Geräte auf einmal.{{en}}Profiles such as home office, holiday or standby switch several devices at once.{{/}}</li>
+            <li>{{de}}Das Dashboard kommt direkt aus STEM, mit Login (<a href="https://github.com/LinzN/web-dashboard">web-dashboard</a>).{{en}}The dashboard is served straight from STEM, with a login (<a href="https://github.com/LinzN/web-dashboard">web-dashboard</a>).{{/}}</li>
+            <li>{{de}}Eigene Plugins schreibt man gegen <code>stem-api</code>, eine kleine API mit Scheduler und MQTT.{{en}}You write your own plugins against <code>stem-api</code>, a small API with a scheduler and MQTT.{{/}}</li>
+          </ul>
           </div>
-          <div class="split__col">
+          <div class="feature">
             <h3>Mirra</h3>
             <ul class="checks">
-              <li>{{de}}Ist auf Discord und WhatsApp erreichbar, auch in Gruppenchats.{{en}}Available on Discord and WhatsApp, group chats included.{{/}}</li>
-              <li>{{de}}Kann in STEM nachsehen und schalten: Geräte, Profile, Plugins, Benachrichtigungen. Wer was darf, regeln Berechtigungen.{{en}}Can look things up in STEM and switch them: devices, profiles, plugins, notifications. Permissions decide who may do what.{{/}}</li>
-              <li>{{de}}Merkt sich, was man ihr erzählt – für jede Person getrennt.{{en}}Remembers what you tell her – separately for each person.{{/}}</li>
-              <li>{{de}}Meldet sich, wenn in STEM etwas passiert, und sagt in normalen Worten, was los ist.{{en}}Speaks up when something happens in STEM and says in plain words what's going on.{{/}}</li>
-            </ul>
+            <li>{{de}}Ist auf Discord und WhatsApp erreichbar, auch in Gruppenchats.{{en}}Available on Discord and WhatsApp, group chats included.{{/}}</li>
+            <li>{{de}}Kann in STEM nachsehen und schalten: Geräte, Profile, Plugins, Benachrichtigungen. Wer was darf, regeln Berechtigungen.{{en}}Can look things up in STEM and switch them: devices, profiles, plugins, notifications. Permissions decide who may do what.{{/}}</li>
+            <li>{{de}}Merkt sich, was man ihr erzählt – für jede Person getrennt.{{en}}Remembers what you tell her – separately for each person.{{/}}</li>
+            <li>{{de}}Meldet sich, wenn in STEM etwas passiert, und sagt in normalen Worten, was los ist.{{en}}Speaks up when something happens in STEM and says in plain words what's going on.{{/}}</li>
+          </ul>
           </div>
-        </div>
-
-        <div class="inline-links">
-          <a class="btn btn--ghost" href="https://github.com/LinzN/Stem">STEM {{de}}auf GitHub{{en}}on GitHub{{/}}</a>
-          <a class="btn btn--ghost" href="https://github.com/LinzN/mirra">Mirra {{de}}auf GitHub{{en}}on GitHub{{/}}</a>
         </div>
       </div>
     </section>
 
-    <section id="libraries" class="section">
+    <section id="libraries" class="section" data-tone="obsidia">
       <div class="wrap">
         <h2 class="section__title">{{de}}Bibliotheken{{en}}Libraries{{/}}</h2>
         <p class="section__intro">{{de}}Code, der beim Bauen der Projekte entstanden ist und auch ohne STEM funktioniert.{{en}}Code that came out of the projects and works without STEM, too.{{/}}</p>
 
         <div class="libs">
-          <a class="lib" href="https://github.com/LinzN/midea-ac">
+          <a class="lib pane" href="https://github.com/LinzN/midea-ac">
             <h3>midea-ac</h3>
             <p>{{de}}Midea-Klimaanlagen (auch Comfee, Carrier, Toshiba …) direkt im WLAN steuern, ohne Cloud.{{en}}Control Midea air conditioners (also Comfee, Carrier, Toshiba …) directly over Wi-Fi, without the cloud.{{/}}</p>
             <span class="lib__meta" data-updated="midea-ac">Java</span>
           </a>
-          <a class="lib" href="https://github.com/LinzN/midea2mqtt">
+          <a class="lib pane" href="https://github.com/LinzN/midea2mqtt">
             <h3>midea2mqtt</h3>
             <p>{{de}}Bringt Midea-Klimaanlagen ins MQTT – für STEM, Home Assistant oder Node-RED.{{en}}Puts Midea air conditioners on MQTT – for STEM, Home Assistant or Node-RED.{{/}}</p>
             <span class="lib__meta" data-updated="midea2mqtt">Java</span>
           </a>
-          <a class="lib" href="https://github.com/LinzN/snapmaker2mqtt">
+          <a class="lib pane" href="https://github.com/LinzN/snapmaker2mqtt">
             <h3>snapmaker2mqtt</h3>
             <p>{{de}}Schickt Status und Ereignisse vom Snapmaker U1 per MQTT, zum Beispiel wenn ein Druck fertig ist.{{en}}Sends the Snapmaker U1's status and events over MQTT, for example when a print is done.{{/}}</p>
             <span class="lib__meta" data-updated="snapmaker2mqtt">Java</span>
           </a>
-          <a class="lib" href="https://github.com/LinzN/wiim-java-api">
+          <a class="lib pane" href="https://github.com/LinzN/wiim-java-api">
             <h3>wiim-java-api</h3>
             <p>{{de}}Steuert WiiM Pro und WiiM Mini über ihre HTTP-API.{{en}}Controls the WiiM Pro and WiiM Mini through their HTTP API.{{/}}</p>
             <span class="lib__meta" data-updated="wiim-java-api">Java</span>
           </a>
-          <a class="lib lib--more" href="https://github.com/LinzN?tab=repositories">
+          <a class="lib lib--more pane" href="https://github.com/LinzN?tab=repositories">
             <p>{{de}}Dazu kommen noch viele weitere Repos – STEM-Plugins, kleinere Bibliotheken und Experimente.{{en}}There are many more repos – STEM plugins, smaller libraries and experiments.{{/}}</p>
             <span class="lib__meta" data-repo-count data-label-de="Alle {n} Repositories auf GitHub" data-label-en="All {n} repositories on GitHub">{{de}}Alle Repositories auf GitHub →{{en}}All repositories on GitHub →{{/}}</span>
           </a>
@@ -204,12 +239,12 @@
       </div>
     </section>
 
-    <section id="infrastructure" class="section section--band">
+    <section id="infrastructure" class="section" data-tone="mirranet">
       <div class="wrap">
         <h2 class="section__title">{{de}}Builds und Pakete{{en}}Builds and packages{{/}}</h2>
-        <p class="section__intro">{{de}}Gebaut wird alles auf dem eigenen Jenkins unter <a href="https://builds.mirranet.de/">builds.mirranet.de</a>. Von dort kommen die Java-Bibliotheken ins Maven-Repository und die Linux-Pakete in die APT-Quelle.{{en}}Everything is built on MirraNET's own Jenkins at <a href="https://builds.mirranet.de/">builds.mirranet.de</a>. From there, the Java libraries go into the Maven repository and the Linux packages into the APT repository.{{/}}</p>
+        <p class="section__intro">{{de}}Die Apps werden mit GitHub Actions gebaut, die Java-Bibliotheken auf dem eigenen Jenkins unter <a href="https://builds.mirranet.de/">builds.mirranet.de</a>. Die Bibliotheken liegen dort im Maven-Repository, die Linux-Pakete in der APT-Quelle.{{en}}The apps are built with GitHub Actions, the Java libraries on MirraNET's own Jenkins at <a href="https://builds.mirranet.de/">builds.mirranet.de</a>. The libraries are in the Maven repository there, the Linux packages in the APT repository.{{/}}</p>
 
-        <div class="maven">
+        <div class="maven pane">
           <p>{{de}}<strong>Maven-Repository</strong> – für die Java-Bibliotheken:{{en}}<strong>Maven repository</strong> – for the Java libraries:{{/}}</p>
           <div class="maven__box">
             <pre><code>&lt;repository&gt;
@@ -220,7 +255,7 @@
           </div>
         </div>
 
-        <div class="maven">
+        <div class="maven pane">
           <p>{{de}}<strong>APT-Quelle</strong> – für Debian 12+ und Ubuntu 22.04+. Der Kanal <code>stable</code> enthält die veröffentlichten Versionen:{{en}}<strong>APT repository</strong> – for Debian 12+ and Ubuntu 22.04+. The <code>stable</code> channel holds the released versions:{{/}}</p>
           <div class="maven__box">
             <pre><code>sudo install -d /etc/apt/keyrings
@@ -233,7 +268,7 @@ sudo apt update</code></pre>
           <p class="maven__after">{{de}}Danach zum Beispiel <code>sudo apt install freex-media-server</code>, <code>sudo apt install ondura-server</code> oder <code>sudo apt install parla</code>. Updates kommen mit <code>sudo apt upgrade</code>.{{en}}Then, for example, <code>sudo apt install freex-media-server</code>, <code>sudo apt install ondura-server</code> or <code>sudo apt install parla</code>. Updates arrive with <code>sudo apt upgrade</code>.{{/}}</p>
         </div>
 
-        <div class="maven">
+        <div class="maven pane">
           <p>{{de}}<strong>Entwicklungs-Builds</strong> – der Kanal <code>dev</code> bekommt jeden Stand aus <code>main</code>, noch bevor er veröffentlicht wird – bisher für Ondura und Ondura Server. Zum Testen gedacht, nicht für den täglichen Betrieb:{{en}}<strong>Development builds</strong> – the <code>dev</code> channel gets every build of <code>main</code>, before it is released – so far for Ondura and Ondura Server. Meant for testing, not for everyday use:{{/}}</p>
           <div class="maven__box">
             <pre><code>sudo install -d /etc/apt/keyrings
@@ -248,8 +283,9 @@ sudo apt update</code></pre>
       </div>
     </section>
 
-    <section class="section cta">
-      <div class="wrap cta__box">
+    <section class="section cta" data-tone="mirranet">
+      <div class="wrap">
+        <div class="cta__box pane">
         <img src="{{base}}assets/brand/mirranet-mark.svg" alt="" width="72" height="72">
         <div>
           <h2>{{de}}Fragen oder Ideen?{{en}}Questions or ideas?{{/}}</h2>
@@ -259,6 +295,7 @@ sudo apt update</code></pre>
           <a class="btn btn--primary" href="mailto:niklas.linz@mirranet.de">{{de}}E-Mail{{en}}E-mail{{/}}</a>
           <a class="btn btn--ghost" href="https://github.com/LinzN">GitHub</a>
         </div>
+      </div>
       </div>
     </section>
   </main>

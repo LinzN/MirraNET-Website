@@ -27,23 +27,27 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Check out FreeX Media Server (icon)
+      - name: Check out FreeX Media Server (icon, screenshots)
         uses: actions/checkout@v5
         continue-on-error: true
         with:
           repository: FreeX-Studio/Freex-Media-Server
           path: .projects/freex
-          sparse-checkout: docs/brand
+          sparse-checkout: |
+            docs/brand
+            docs/screenshots
 
-      - name: Check out Ondura Core (icon)
+      - name: Check out Ondura Core (icon, screenshots)
         uses: actions/checkout@v5
         continue-on-error: true
         with:
           repository: Ondura-Suite/Ondura-Core
           path: .projects/ondura
-          sparse-checkout: apps/ondura/public
+          sparse-checkout: |
+            apps/ondura/public
+            docs/screenshots
 
-      - name: Check out Parla (icon)
+      - name: Check out Parla (icon, screenshots)
         uses: actions/checkout@v5
         continue-on-error: true
         with:
@@ -51,18 +55,20 @@ jobs:
           path: .projects/parla
           sparse-checkout: docs
 
-      - name: Check out Obsidia (icon)
+      - name: Check out Obsidia (icon, screenshots)
         uses: actions/checkout@v5
         continue-on-error: true
         with:
           repository: LinzN/Obsidia
           path: .projects/obsidia
-          sparse-checkout: assets
+          sparse-checkout: |
+            assets
+            docs
 
       - name: Build pages (English and German)
         run: python3 scripts/build.py site
 
-      - name: Sync project icons and repository info
+      - name: Sync project icons, screenshots and repository info
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: scripts/sync-projects.sh .projects site

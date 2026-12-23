@@ -52,6 +52,15 @@
     });
   });
 
+  // ---------- Screenshots ----------
+  // They come from the project repositories when the site is deployed. If one
+  // is missing there, its frame goes too instead of showing a broken image.
+  document.querySelectorAll(".project__shot img").forEach((img) => {
+    const drop = () => { const f = img.closest("figure"); if (f) f.remove(); };
+    if (img.complete && img.currentSrc && !img.naturalWidth) drop();
+    else img.addEventListener("error", drop, { once: true });
+  });
+
   // ---------- Project info ----------
   // "3 days ago" style dates, falling back to a plain date for older ones.
   function relative(iso) {
