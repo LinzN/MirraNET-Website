@@ -28,7 +28,7 @@
 
           <!-- Two hexagons in the way of the app icons: colour behind, frosted glass in front. The mark's own hexagon is the rim of the glass. -->
           <div class="emblem" aria-hidden="true">
-            <svg viewBox="0 0 440 440">
+            <svg class="emblem__glass" viewBox="0 0 440 440">
               <defs>
                 <linearGradient id="e-back" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#f8bd5e"/><stop offset="0.45" stop-color="#e8663c"/><stop offset="1" stop-color="#b3202f"/></linearGradient>
                 <linearGradient id="e-sheen" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.22"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
@@ -43,6 +43,53 @@
                 <use href="#e-hex" transform="translate(11.2 63.7) scale(0.98)" fill="url(#e-sheen)"/>
               </g>
               <image href="{{base}}assets/brand/mirranet-mark.svg" x="-17.9" y="59.1" width="375.8" height="375.8"/>
+            </svg>
+            <!-- Light running from the roots to the ends of the branches. A layer of its own, so the glass isn't redrawn with it. -->
+            <svg class="emblem__pulses" viewBox="0 0 440 440">
+              <g transform="translate(-17.9 59.1) scale(0.6161)">
+                <g style="--start: 0s">
+                  <path d="M305 575V92"/>
+                  <path d="M305 575V201L270.5 174.5V110"/>
+                  <path d="M305 575V257L326 236V161L341 147V110"/>
+                  <path d="M305 575V257L326 236V200L378 148.5V133"/>
+                  <path d="M305 575V257L402.5 161H426"/>
+                  <path d="M305 575V289L402 200H467"/>
+                  <circle cx="305" cy="92" r="7" style="--way: 2.51s"/>
+                  <circle cx="270.5" cy="110" r="7" style="--way: 2.51s"/>
+                  <circle cx="341" cy="110" r="7" style="--way: 2.50s"/>
+                  <circle cx="378" cy="133" r="7" style="--way: 2.46s"/>
+                  <circle cx="426" cy="161" r="7" style="--way: 2.49s"/>
+                  <circle cx="467" cy="200" r="7" style="--way: 2.51s"/>
+                </g>
+                <g style="--start: 1.3s">
+                  <path d="M172 517H252L281 492V290L188 202.5H142"/>
+                  <path d="M172 517H252L281 492V290L244 255.5H195L175 242.7H127"/>
+                  <path d="M172 517H252L281 492V335L240 297H201L188 286.5H118"/>
+                  <path d="M172 517H252L281 492V373L236.5 331H139"/>
+                  <path d="M172 517H252L281 492V373L236.5 331H216L172 371H156"/>
+                  <path d="M172 517H252L281 492V250L183 160"/>
+                  <path d="M172 517H252L281 492V219L233.5 179V133"/>
+                  <circle cx="142" cy="202.5" r="7" style="--way: 2.57s"/>
+                  <circle cx="127" cy="242.7" r="7" style="--way: 2.56s"/>
+                  <circle cx="118" cy="286.5" r="7" style="--way: 2.38s"/>
+                  <circle cx="139" cy="331" r="7" style="--way: 2.06s"/>
+                  <circle cx="156" cy="371" r="7" style="--way: 2.05s"/>
+                  <circle cx="183" cy="160" r="7" style="--way: 2.57s"/>
+                  <circle cx="233.5" cy="133" r="7" style="--way: 2.60s"/>
+                </g>
+                <g style="--start: 2.6s">
+                  <path d="M382 546L329 494V305L402 241.5H484"/>
+                  <path d="M382 546L329 494V305L358 280.5H492"/>
+                  <path d="M382 546L329 494V340L365 310.5H455"/>
+                  <circle cx="484" cy="241.5" r="7" style="--way: 2.30s"/>
+                  <circle cx="492" cy="280.5" r="7" style="--way: 2.26s"/>
+                  <circle cx="455" cy="310.5" r="7" style="--way: 1.90s"/>
+                </g>
+                <g style="--start: 3.5s">
+                  <path d="M436 517H384L353.6 487V368L373 347.5H478"/>
+                  <circle cx="478" cy="347.5" r="7" style="--way: 1.80s"/>
+                </g>
+              </g>
             </svg>
           </div>
         </div>
