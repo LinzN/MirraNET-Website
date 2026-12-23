@@ -298,10 +298,14 @@ code, pre { font-family: ui-monospace, "SF Mono", "Cascadia Code", Consolas, mon
 .hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
 
 .emblem { position: relative; width: min(100%, 400px); aspect-ratio: 1; margin-inline: auto; }
-.emblem svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.emblem__glass { fill: rgb(255 255 255 / 0.62); filter: drop-shadow(0 26px 30px rgb(80 16 30 / 0.16)); }
+.emblem svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 28px 34px rgb(120 20 36 / 0.22)); }
+/* The glass stays quiet enough for the mark to stand out in its own colours. */
+.emblem__base { fill: #fffaf7; }
+.emblem__through { opacity: 0.2; }
 @media (prefers-color-scheme: dark) {
-  .emblem__glass { fill: rgb(50 44 62 / 0.62); filter: drop-shadow(0 26px 34px rgb(8 4 12 / 0.55)); }
+  .emblem__base { fill: #211a29; }
+  .emblem__through { opacity: 0.24; }
+  .emblem svg { filter: drop-shadow(0 28px 40px rgb(8 4 12 / 0.6)); }
 }
 
 @media (max-width: 860px) {
